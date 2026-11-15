@@ -53,6 +53,12 @@ import Leaderboard from "./pages/Leaderboard";
 import QuizHistory from "./pages/QuizHistory";
 import Submit from "./pages/Submit";
 
+// ===== COMMUNITY PAGES =====
+import Communities from "./pages/Communities";
+import CommunityDetail from "./pages/CommunityDetail";
+import CommunityQuiz from "./pages/CommunityQuiz";
+import CommunityResults from "./pages/CommunityResults";
+
 // ===== ADMIN LAYOUT =====
 import AdminLayout from "./admin/components/AdminLayout";
 
@@ -95,7 +101,7 @@ const ROUTE_SEO = {
 // Prefixes that should always be noindex
 const NOINDEX_PREFIXES = ["/admin", "/dashboard", "/fyp", "/quiz", "/profile",
   "/library", "/search", "/leaderboard", "/quiz-history", "/review",
-  "/submit", "/reset-password", "/admin-recovery"];
+  "/submit", "/reset-password", "/admin-recovery", "/communities"];
 
 function PageSEO() {
   const { pathname } = useLocation();
@@ -263,6 +269,12 @@ function AppRoutes() {
 
           {/* ===== SUBMIT ===== */}
           <Route path="/submit" element={<Submit />} />
+
+          {/* ===== COMMUNITIES ===== */}
+          <Route path="/communities" element={<Communities />} />
+          <Route path="/communities/:id" element={<CommunityDetail />} />
+          <Route path="/communities/:communityId/session/:sessionId" element={<CommunityQuiz />} />
+          <Route path="/communities/:communityId/session/:sessionId/results" element={<CommunityResults />} />
         </Route>
 
         {/* ===== 404 ===== */}

@@ -12,7 +12,7 @@ import { io } from "socket.io-client";
 import {
   Home, BookOpen, ClipboardList, User, LogOut,
   Search, BarChart2, ChevronRight, X, Bell, PenSquare, Trophy, Settings,
-  Volume2, VolumeX, Mail,
+  Volume2, VolumeX, Mail, Users,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
@@ -231,12 +231,13 @@ function DashboardLayout() {
 
 
   const navItems = [
-    { icon: <Home         size={18}/>, label: "Home",       path: "/dashboard" },
-    { icon: <BookOpen     size={18}/>, label: "Study Hub",  path: "/library"   },
-    { icon: <ClipboardList size={18}/>, label: "Quiz",      path: "/quiz"      },
-    { icon: <PenSquare    size={18}/>, label: "Submit",     path: "/submit"    },
-    { icon: <Trophy       size={18}/>, label: "Ranks",      path: "/leaderboard" },
-    { icon: <BarChart2    size={18}/>, label: "Progress",   path: "/profile"   },
+    { icon: <Home         size={18}/>, label: "Home",        path: "/dashboard" },
+    { icon: <BookOpen     size={18}/>, label: "Study Hub",   path: "/library"   },
+    { icon: <ClipboardList size={18}/>, label: "Quiz",       path: "/quiz"      },
+    { icon: <Users        size={18}/>, label: "Communities", path: "/communities" },
+    { icon: <PenSquare    size={18}/>, label: "Submit",      path: "/submit"    },
+    { icon: <Trophy       size={18}/>, label: "Ranks",       path: "/leaderboard" },
+    { icon: <BarChart2    size={18}/>, label: "Progress",    path: "/profile"   },
   ];
 
   return (
