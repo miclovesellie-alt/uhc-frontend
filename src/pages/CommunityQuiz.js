@@ -160,7 +160,7 @@ export default function CommunityQuiz() {
   useEffect(() => {
     api.get(`communities/${communityId}/sessions/${sessionId}`)
       .then(res => {
-        const s = res.data;
+        const s = res.data?.session ?? res.data;
         setSession(s);
         const perQ = s.timeLimit && s.questionCount ? Math.round(s.timeLimit / s.questionCount) : 60;
         setTotalTimePerQ(perQ);

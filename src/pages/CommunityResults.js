@@ -42,7 +42,7 @@ export default function CommunityResults() {
           api.get(`communities/${communityId}/sessions/${sessionId}/results`),
         ]);
         setSession(sessionRes.data.session);
-        const r = resultsRes.data.results || [];
+        const r = resultsRes.data.results ?? (Array.isArray(resultsRes.data) ? resultsRes.data : []);
         setResults(r);
         setMyResult(r.find(x => x.user?._id === myId || x.user === myId) || null);
       } catch {
