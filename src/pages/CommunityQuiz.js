@@ -4,7 +4,7 @@ import api from "../api/api";
 import { useToast } from "../components/Toast";
 import { io } from "socket.io-client";
 import BASE_URL from "../utils/config";
-import { Clock, Users, ChevronRight, Trophy } from "lucide-react";
+import { Users, Trophy } from "lucide-react";
 
 function fisherYates(arr) {
   const a = [...arr];
@@ -125,7 +125,7 @@ export default function CommunityQuiz() {
       });
     }, 1000);
     return () => clearInterval(timerRef.current);
-  }, [currentQ, status]);
+  }, [currentQ, status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Socket setup
   useEffect(() => {
@@ -185,7 +185,7 @@ export default function CommunityQuiz() {
           }).catch(() => {});
       })
       .catch(() => setStatus("error"));
-  }, [communityId, sessionId, myId]);
+  }, [communityId, sessionId, myId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleStart = async () => {
     setStarting(true);

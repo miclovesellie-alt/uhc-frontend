@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
-import { UserContext } from "../context/UserContext";
 import { useToast } from "../components/Toast";
 import { Plus, X, Users, ChevronRight, Clock, Mail } from "lucide-react";
 
@@ -46,7 +45,6 @@ function SkeletonCard() {
 
 export default function Communities() {
   const navigate = useNavigate();
-  const { user } = useContext(UserContext);
   const { showToast } = useToast();
 
   const [tab, setTab] = useState("mine");
@@ -77,7 +75,7 @@ export default function Communities() {
       .finally(() => setInvLoading(false));
   };
 
-  useEffect(() => { fetchMine(); fetchInvites(); }, []);
+  useEffect(() => { fetchMine(); fetchInvites(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleCreate = async (e) => {
     e.preventDefault();

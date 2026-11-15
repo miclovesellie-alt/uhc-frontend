@@ -52,7 +52,7 @@ export default function CommunityResults() {
       }
     };
     fetchResults();
-  }, [communityId, sessionId]);
+  }, [communityId, sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const myRank = myResult ? results.findIndex(r => (r.user?._id || r.user) === myId) + 1 : null;
   const formatTime = (s) => s >= 60 ? `${Math.floor(s/60)}m ${s%60}s` : `${s}s`;

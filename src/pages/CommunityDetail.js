@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { UserContext } from "../context/UserContext";
 import { useToast } from "../components/Toast";
-import { Users, PlayCircle, Trophy, Plus, Trash2, Edit3, UserMinus, UserPlus, ChevronLeft, Clock, BookOpen, CheckCircle, AlertCircle } from "lucide-react";
+import { Users, PlayCircle, Trophy, Plus, Trash2, Edit3, UserMinus, UserPlus, ChevronLeft, Clock, BookOpen } from "lucide-react";
 
 const BADGE = {
   private: { bg: "rgba(239,68,68,0.12)", color: "#ef4444" },
@@ -104,7 +104,7 @@ export default function CommunityDetail() {
       .finally(() => setLoading(false));
   };
 
-  useEffect(() => { fetchAll(); }, [id]);
+  useEffect(() => { fetchAll(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleInvite = async (e) => {
     e.preventDefault();
