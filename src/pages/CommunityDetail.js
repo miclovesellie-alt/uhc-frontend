@@ -62,9 +62,10 @@ export default function CommunityDetail() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState("members");
 
-  // Role
-  const myMember = members.find(m => (m.user?._id || m.user) === myId);
-  const myRole = myMember?.role || "member";
+  // Role — use myRole from the community detail response (most reliable), fallback to member list scan
+  const myRole = community?.myRole ||
+    members.find(m => String(m.user?._id || m.user) === String(myId))?.role ||
+    "member";
   const isAdmin = myRole === "admin";
   const isAdminOrCo = isAdmin || myRole === "co-admin";
 
@@ -289,7 +290,7 @@ export default function CommunityDetail() {
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {members.map((m, i) => {
               const uid = m.user?._id || m.user;
-              const isMe = uid === myId;
+              const isMe = String(uid) === String(myId);
               const isTheAdmin = m.role === "admin";
               return (
                 <div key={m._id || i} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 16px", background: "var(--card-bg,#fff)", border: `1px solid ${isMe ? "rgba(16,185,129,0.3)" : "var(--border,#e2e8f0)"}`, borderRadius: 14, flexWrap: "wrap" }}>
@@ -424,7 +425,7 @@ export default function CommunityDetail() {
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {leaderboard.map((entry, i) => {
                 const medals = ["🥇", "🥈", "🥉"];
-                const isMe = (entry.user?._id || entry.user) === myId;
+                const isMe = String(entry.user?._id || entry.user) === String(myId);
                 return (
                   <div key={entry._id || i} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 16px", background: isMe ? "rgba(16,185,129,0.06)" : "var(--card-bg,#fff)", border: `1px solid ${isMe ? "rgba(16,185,129,0.3)" : "var(--border,#e2e8f0)"}`, borderRadius: 14 }}>
                     <div style={{ width: 36, textAlign: "center", fontWeight: 800, fontSize: i < 3 ? "1.3rem" : "0.85rem", color: i < 3 ? undefined : "var(--text-muted)", flexShrink: 0 }}>
