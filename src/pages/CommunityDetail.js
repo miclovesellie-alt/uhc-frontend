@@ -97,8 +97,7 @@ export default function CommunityDetail() {
     ]).then(([cRes, mRes, sRes, lRes]) => {
       setCommunity(cRes.data);
       setMembers(Array.isArray(mRes.data) ? mRes.data : []);
-      const sessionsData = sRes.data?.sessions ?? sRes.data;
-      setSessions(Array.isArray(sessionsData) ? sessionsData : []);
+      setSessions(Array.isArray(sRes.data?.sessions) ? sRes.data.sessions : (Array.isArray(sRes.data) ? sRes.data : []));
       setLeaderboard(Array.isArray(lRes.data) ? lRes.data : []);
       setEditForm({ name: cRes.data.name, description: cRes.data.description || "", type: cRes.data.type });
     }).catch(() => showToast("Failed to load community", "error"))

@@ -160,6 +160,7 @@ export default function CommunityQuiz() {
   useEffect(() => {
     api.get(`communities/${communityId}/sessions/${sessionId}`)
       .then(res => {
+        // Backend returns { session } wrapper
         const s = res.data?.session ?? res.data;
         setSession(s);
         const perQ = s.timeLimit && s.questionCount ? Math.round(s.timeLimit / s.questionCount) : 60;
@@ -167,13 +168,10 @@ export default function CommunityQuiz() {
         if (s.status === "completed") {
           navigate(`/communities/${communityId}/session/${sessionId}/results`);
         } else if (s.status === "active") {
-          // Fetch questions
-          api.get(`communities/${communityId}/sessions/${sessionId}/questions`)
-            .then(qRes => {
-              setQuestions(fisherYates(qRes.data || []));
-              setStatus("active");
-            })
-            .catch(() => setStatus("active"));
+          // Questions are embedded in session object (no separate /questions endpoint)
+          const qs = s.questions || [];
+          setQuestions(fisherYates(qs));
+          setStatus("active");
         } else {
           setStatus("waiting");
         }

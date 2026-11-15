@@ -41,8 +41,9 @@ export default function CommunityResults() {
           api.get(`communities/${communityId}/sessions/${sessionId}`),
           api.get(`communities/${communityId}/sessions/${sessionId}/results`),
         ]);
-        setSession(sessionRes.data.session);
-        const r = resultsRes.data.results ?? (Array.isArray(resultsRes.data) ? resultsRes.data : []);
+        setSession(sessionRes.data?.session ?? sessionRes.data);
+        const rawResults = resultsRes.data;
+        const r = Array.isArray(rawResults) ? rawResults : (rawResults?.results || []);
         setResults(r);
         setMyResult(r.find(x => x.user?._id === myId || x.user === myId) || null);
       } catch {
