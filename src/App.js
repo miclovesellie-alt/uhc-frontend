@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -103,6 +103,21 @@ const NOINDEX_PREFIXES = ["/admin", "/dashboard", "/fyp", "/quiz", "/profile",
   "/library", "/search", "/leaderboard", "/quiz-history", "/review",
   "/submit", "/reset-password", "/admin-recovery", "/communities"];
 
+// ===== SCROLL TO TOP ON ROUTE CHANGE =====
+// Resets window + body scroll position whenever the route changes.
+// This prevents the previous page's scroll offset from bleeding into
+// the new page (e.g. dashboard content showing under the login page
+// when you scroll after logout).
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname]);
+  return null;
+}
+
 function PageSEO() {
   const { pathname } = useLocation();
   const seo = ROUTE_SEO[pathname] || null;
@@ -147,6 +162,7 @@ function AppRoutes() {
 
   return (
     <>
+      <ScrollToTop />
       <PageSEO />
       <CompleteProfileModal />
       <AnimatePresence mode="wait">

@@ -38,7 +38,7 @@
   align-items: stretch;
   font-family: var(--font);
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden; /* was: overflow: hidden — only clip horizontal, allow vertical scroll */
   background: 
     radial-gradient(at 0% 0%, hsla(161,71%,90%,1) 0, transparent 50%), 
     radial-gradient(at 50% 0%, hsla(199,89%,92%,1) 0, transparent 50%), 

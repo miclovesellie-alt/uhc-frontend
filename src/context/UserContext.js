@@ -105,6 +105,15 @@ export const UserProvider = ({ children }) => {
     localStorage.removeItem("user");
     setNotifications([]);
     setUnreadCount(0);
+    // Reset scroll position so the login/landing page doesn't
+    // show dashboard content underneath when the user scrolls down.
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    // Remove any body class that the dashboard may have set
+    // (e.g. overflow:hidden on html/body from dashboard-wrapper's fixed layout)
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
   };
 
   const markNotificationsRead = async () => {
